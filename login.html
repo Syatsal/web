@@ -1,0 +1,18 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Login — ALIA CAKE</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="site-wrapper">
+<div class="content">
+<header class="header"><div class="brand"><div class="name">ALIA CAKE</div><div class="sub">Login</div><div class="hamburger" id="burger" aria-label="menu"><span></span><span></span><span></span></div></div></header>
+<nav id="navlinks" class="nav"><div class="close" onclick="document.getElementById('navlinks').classList.remove('show')">✕</div><a href="index.html">Beranda</a><a href="toko.html">Tentang Toko</a><a href="produk.html">Produk</a><a href="komunikasi.html">Komunikasi</a><a href="kontak.html">Kontak Sosial</a><a href="pengembang.html" target="_blank">Pengembang</a><a href="login.html">Login</a><div id="modeSwitch" class="mode-switch">Mode: Terang</div></nav>
+<main class="container"><div class="card" style="max-width:520px;margin:0 auto"><h2>Login Konsumen</h2><p>Masukkan nama untuk mulai chat. (Demo tanpa password)</p><form id="loginForm"><input class="input" id="name" placeholder="Nama kamu" required><input class="input" id="email" placeholder="Email (opsional, disembunyikan di admin)"><div style="text-align:right"><button type="submit" class="icon-btn">Login</button></div></form><p style="color:#666;margin-top:8px">Data disimpan lokal di browser.</p></div></main>
+<footer class="footer">© 2019 - 2025 Always Ngoding</footer><a class="floating-dev" href="https://aliacake-dev.web.app" target="_blank">🌐 Web Pengembang</a>
+<script src="script.js"></script><script>
+document.addEventListener('DOMContentLoaded', ()=>{
+  const url = new URL(location.href);
+  if(url.searchParams.get('logout')==='1'){ localStorage.removeItem('alia_user'); }
+  const form = document.getElementById('loginForm');
+  form.addEventListener('submit',(e)=>{ e.preventDefault(); const name=document.getElementById('name').value.trim(); const email=document.getElementById('email').value.trim(); if(!name){ alert('Isi nama dulu'); return; } localStorage.setItem('alia_user', JSON.stringify({name,email})); const ret = localStorage.getItem('alia_return_to')||'komunikasi.html'; localStorage.removeItem('alia_return_to'); location.href = ret; });
+});
+</script></div>
+<footer class="footer">© 2019 - 2025 Always Ngoding</footer>
+</div>
+</body></html>

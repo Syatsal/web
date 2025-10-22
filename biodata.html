@@ -1,0 +1,25 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Biodata — ALIA CAKE</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="site-wrapper">
+<div class="content">
+<header class="header"><div class="brand"><div class="name">ALIA CAKE</div><div class="sub">Biodata Pengembang</div><div class="hamburger" id="burger" aria-label="menu"><span></span><span></span><span></span></div></div></header>
+<nav id="navlinks" class="nav"><div class="close" onclick="document.getElementById('navlinks').classList.remove('show')">✕</div><a href="index.html">Beranda</a><a href="toko.html">Tentang Toko</a><a href="produk.html">Produk</a><a href="komunikasi.html">Komunikasi</a><a href="kontak.html">Kontak Sosial</a><a href="pengembang.html" target="_blank">Pengembang</a><a href="login.html">Login</a><div id="modeSwitch" class="mode-switch">Mode: Terang</div></nav>
+<main class="container"><div class="card"><div id="bioContent"></div></div></main>
+<a class="floating-dev" href="https://web-default.com" target="_blank">🌐 Web</a>
+<script src="script.js"></script><script>
+document.addEventListener('DOMContentLoaded', ()=>{
+  const params = new URLSearchParams(location.search);
+  const dev = params.get('dev');
+  const data = { d1:{name:'Alya Putri', role:'Frontend Developer', bio:'Spesialis UI/UX dan JavaScript. Suka desain minimalis.'}, d2:{name:'Raka Santoso', role:'Backend Developer', bio:'Spesialis server dan integrasi.'} };
+  const el = document.getElementById('bioContent');
+  if(dev && data[dev]){
+    const info = data[dev];
+    el.innerHTML = '<h2>'+info.name+'</h2><p><strong>'+info.role+'</strong></p><p>'+info.bio+'</p>';
+  } else {
+    el.innerHTML = '<h2>Tim Pengembang ALIA CAKE</h2><p>Alya Putri — Frontend</p><p>Raka Santoso — Backend</p>';
+  }
+});
+</script></div>
+</div>
+<footer class="footer">© 2019 - 2025 ALIA CAKE</footer>
+</div>
+</body></html>

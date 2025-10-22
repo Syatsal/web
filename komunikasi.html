@@ -1,0 +1,51 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Komunikasi — ALIA CAKE</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="site-wrapper">
+<div class="content">
+<header class="header"><div class="brand"><div class="name">ALIA CAKE</div><div class="sub">Chat dengan kami</div><div class="hamburger" id="burger" aria-label="menu"><span></span><span></span><span></span></div></div></header>
+<nav id="navlinks" class="nav"><div class="close" onclick="document.getElementById('navlinks').classList.remove('show')">✕</div><a href="index.html">Beranda</a><a href="toko.html">Tentang Toko</a><a href="produk.html">Produk</a><a href="komunikasi.html">Komunikasi</a><a href="kontak.html">Kontak Sosial</a><a href="pengembang.html" target="_blank">Pengembang</a><a href="login.html">Login</a><div id="modeSwitch" class="mode-switch">Mode: Terang</div></nav>
+<main class="container"><div class="card chat-wrap"><div style="padding:10px;border-bottom:1px solid rgba(0,0,0,0.04);background:linear-gradient(90deg,var(--card),#fffaf5)"><strong id="chatTitle">Chat ALIA CAKE</strong><div style="float:right" id="userArea"></div></div><div class="chat-area" id="chatArea"></div><div class="chat-input"><input type="text" id="chatInput" placeholder="Tulis pesan..." autocomplete="off"><input type="file" id="chatFile" accept="image/*" style="display:none"><button id="photoBtn" class="icon-btn" title="Kirim foto">📷</button><button id="sendBtn" class="icon-btn">Kirim</button></div></div></main>
+<script src="script.js"></script>
+<script>
+// komunikas chat logic with image upload (requires login)
+const ADMIN_EMAIL = 'admin@aliacake.com';
+document.addEventListener('DOMContentLoaded', ()=>{
+  const user = JSON.parse(localStorage.getItem('alia_user')||'null');
+  if(!user){ localStorage.setItem('alia_return_to','komunikasi.html'); location.href='login.html'; return; }
+  document.getElementById('userArea').innerHTML = 'Hi, '+escapeHtml(user.name)+' | <a href="login.html?logout=1">Logout</a>';
+  // file upload button
+  const photoBtn = document.getElementById('photoBtn');
+  const fileInput = document.getElementById('chatFile');
+  photoBtn.addEventListener('click', ()=> fileInput.click());
+  fileInput.addEventListener('change', ()=>{
+    const file = fileInput.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e){ appendAndRender({sender:'user', name:user.name, content:'', img:e.target.result, ts:Date.now()}); };
+    reader.readAsDataURL(file);
+    fileInput.value='';
+    // simulate admin response
+    setTimeout(()=> appendAndRender({sender:'admin', name:'ALIA CAKE', email:ADMIN_EMAIL, content:'Foto diterima. Terima kasih!', ts:Date.now()}), 900);
+  });
+
+  // load messages and welcome
+  const msgs = JSON.parse(localStorage.getItem('alia_chat_messages')||'[]');
+  const welcomedKey = 'alia_welcomed_'+user.name;
+  if(!localStorage.getItem(welcomedKey)){
+    msgs.push({sender:'admin', name:'ALIA CAKE', email:ADMIN_EMAIL, content:'Hai, selamat datang di ALIA CAKE! Mau pesan kue apa hari ini? 🍰', ts:Date.now()});
+    localStorage.setItem('alia_chat_messages', JSON.stringify(msgs));
+    localStorage.setItem(welcomedKey,'1');
+  }
+  renderChat();
+
+  document.getElementById('sendBtn').addEventListener('click', send);
+  document.getElementById('chatInput').addEventListener('keypress', (e)=>{ if(e.key==='Enter') send(); });
+
+  function send(){ const text=document.getElementById('chatInput').value.trim(); if(!text) return; appendAndRender({sender:'user', name:user.name, content:text, ts:Date.now()}); document.getElementById('chatInput').value=''; setTimeout(()=> appendAndRender({sender:'admin', name:'ALIA CAKE', email:ADMIN_EMAIL, content:'Terima kasih, akan kami proses.' , ts:Date.now()}),900); }
+  function appendAndRender(m){ const arr = JSON.parse(localStorage.getItem('alia_chat_messages')||'[]'); arr.push(m); localStorage.setItem('alia_chat_messages', JSON.stringify(arr)); renderChat(); }
+  function renderChat(){ window.renderChat(); }
+});
+</script></div>
+</div>
+<footer class="footer">© 2019 - 2025 ALIA CAKE</footer>
+</div>
+</body></html>
